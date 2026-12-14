@@ -29,6 +29,10 @@
     const fromQuery = new URLSearchParams(location.search).get(QUERY_PARAM);
     if (isSupported(fromQuery)) return fromQuery;
 
+    // Apps link straight to a language with "#tr" or "#en".
+    const fromHash = location.hash.slice(1);
+    if (isSupported(fromHash)) return fromHash;
+
     const fromStorage = readStoredLang();
     if (isSupported(fromStorage)) return fromStorage;
 
